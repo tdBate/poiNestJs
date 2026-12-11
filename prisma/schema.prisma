@@ -33,12 +33,12 @@ model Poi {
   townId    Int
   latitude  Float
   longitude Float
-  users     User[]
+
+  likedBy User[] @relation("liked")
 }
 
 model User {
-  id    Int    @id @default(autoincrement())
-  name  String
-  liked Poi    @relation(fields: [poiId], references: [id])
-  poiId Int
+  id       Int    @id @default(autoincrement())
+  name     String
+  likedPoi Poi[]  @relation(name: "liked")
 }
