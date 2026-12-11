@@ -12,10 +12,10 @@ datasource db {
   provider = "mysql"
 }
 
-enum PoiType {
-  bank
-  sightseeing_spot
-  shop
+model PoiType {
+  id   Int    @id @default(autoincrement())
+  type String
+  pois Poi[]
 }
 
 model Town {
@@ -27,15 +27,17 @@ model Town {
 }
 
 model Poi {
-  id        Int     @id @default(autoincrement())
+  id        Int    @id @default(autoincrement())
   name      String
-  type      PoiType
-  town      Town    @relation(fields: [townId], references: [id])
+  town      Town   @relation(fields: [townId], references: [id])
   townId    Int
   latitude  Float
   longitude Float
 
   likedBy User[] @relation("liked")
+
+  type      PoiType @relation(fields: [poiTypeId], references: [id])
+  poiTypeId Int
 }
 
 model User {
