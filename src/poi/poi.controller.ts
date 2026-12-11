@@ -5,7 +5,7 @@ import { UpdatePoiDto } from './dto/update-poi.dto.js';
 
 @Controller('poi')
 export class PoiController {
-  constructor(private readonly poiService: PoiService) {}
+  constructor(private readonly poiService: PoiService) { }
 
   @Post()
   create(@Body() createPoiDto: CreatePoiDto) {

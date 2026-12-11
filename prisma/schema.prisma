@@ -28,6 +28,7 @@ model Town {
 
 model Poi {
   id        Int     @id @default(autoincrement())
+  name      String
   type      PoiType
   town      Town    @relation(fields: [townId], references: [id])
   townId    Int
