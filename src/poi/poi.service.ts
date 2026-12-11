@@ -9,7 +9,15 @@ export class PoiService {
   constructor(private readonly db: PrismaService) { }
 
   create(createPoiDto: CreatePoiDto) {
-    return 'This action adds a new poi';
+    return this.db.poi.create({
+      data: {
+        name: createPoiDto.name,
+        townId: createPoiDto.townId,
+        latitude: createPoiDto.latitude,
+        longitude: createPoiDto.longitude,
+        poiTypeId: createPoiDto.poiTypeId
+      }
+    })
   }
 
   findAll() {
@@ -17,14 +25,22 @@ export class PoiService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} poi`;
+    return this.db.poi.findUniqueOrThrow({
+      where: { id: id }
+    }
+    );
   }
 
   update(id: number, updatePoiDto: UpdatePoiDto) {
-    return `This action updates a #${id} poi`;
+    return this.db.poi.update({
+      where: { id: id },
+      data: updatePoiDto
+    })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} poi`;
+    return this.db.poi.delete({
+      where: { id: id }
+    });
   }
 }

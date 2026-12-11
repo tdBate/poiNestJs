@@ -19,16 +19,16 @@ export class PoiController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.poiService.findOne(+id);
+    return this.poiService.findOne(Number(id));
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updatePoiDto: UpdatePoiDto) {
-    return this.poiService.update(+id, updatePoiDto);
+    return this.poiService.update(Number(id), updatePoiDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.poiService.remove(+id);
+    return this.poiService.remove(Number(id));
   }
 }
